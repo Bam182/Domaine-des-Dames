@@ -21,6 +21,8 @@ var CONFIG = {
     telephone: "06 26 47 73 95",
     email:     "contact@ledomainedesdames.com",
     facebook:  "https://www.facebook.com/ledomainedesdames/",
+    instagram: "https://www.instagram.com/ledomainedesdames/",
+    tripadvisor: "https://www.tripadvisor.fr/Restaurant_Review-g676151-d2294504-Reviews-Le_Domaine_des_Dames-Vallon_Pont_d_Arc_Ardeche_Auvergne_Rhone_Alpes.html",
     zenchef:   "https://www.zenchef.com/VOTRE-ID-ZENCHEF", // ← remplace par ton vrai lien ZenChef
   },
 
