@@ -91,9 +91,9 @@ var CONFIG = {
   // RESTAURANT
   // ----------------------------------------------------------
   restaurant: {
-    description:  "Cuisine autour de la braise.",
+    description:  "Cuisine autour du feu de bois.",
     horaires:     "Ouvert d'avril à novembre · 12h–13h30 & 19h–21h30",
-    badge_josper: "🔥 Cuisine à la braise",
+    badge_josper: "🔥 Cuisine au feu de bois",
 
     menu: {
       entrees: [
@@ -101,7 +101,7 @@ var CONFIG = {
         { nom: "Courgette grillée façon bruschetta", description: "Coupée dans la longueur, stracciatella, pesto", nom_en: "Grilled courgette bruschetta-style", description_en: "Cut lengthways, stracciatella, pesto", nom_nl: "Gegrilde courgette op bruschetta-wijze", description_nl: "In de lengte gesneden, stracciatella, pesto", prix: 12 },
         { nom: "Tacos du domaine", description: "", nom_en: "Domaine tacos", description_en: "", nom_nl: "Tacos van het domein", description_nl: "", prix: 13 },
         { nom: "Croquettes de parmesan", description: "", nom_en: "Parmesan croquettes", description_en: "", nom_nl: "Parmezaankroketten", description_nl: "", prix: 12 },
-        { nom: "Chipirons à la braise", description: "", nom_en: "Ember-grilled baby squid", description_en: "", nom_nl: "Babyinktvisjes van de houtskoolgrill", description_nl: "", prix: 14 },
+        { nom: "Chipirons au feu de bois", description: "", nom_en: "Ember-grilled baby squid", description_en: "", nom_nl: "Babyinktvisjes van de houtskoolgrill", description_nl: "", prix: 14 },
       ],
       grillades: [
         { nom: "Saucisse de porc", description: "", nom_en: "Pork sausage", description_en: "", nom_nl: "Varkensworst", description_nl: "", prix: 18 },
