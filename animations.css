@@ -1,0 +1,22 @@
+/* Animations du site - discrètes, désactivées si l'appareil demande moins de mouvement */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+  .hero, .gites-hero, .resto-hero, .act-hero { overflow: hidden; }
+  .hero-bg, .gites-hero-bg, .resto-hero-bg, .act-hero-bg { animation: heroZoom 16s ease-out both; will-change: transform; }
+
+  .hero-content > *, .gites-hero-content > *, .resto-hero-content > *, .act-hero-content > * {
+    animation: riseIn 1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hero-content > :nth-child(1), .gites-hero-content > :nth-child(1), .resto-hero-content > :nth-child(1), .act-hero-content > :nth-child(1) { animation-delay: .25s; }
+  .hero-content > :nth-child(2), .gites-hero-content > :nth-child(2), .resto-hero-content > :nth-child(2), .act-hero-content > :nth-child(2) { animation-delay: .45s; }
+  .hero-content > :nth-child(3), .gites-hero-content > :nth-child(3), .resto-hero-content > :nth-child(3), .act-hero-content > :nth-child(3) { animation-delay: .7s; }
+  .hero-content > :nth-child(4), .gites-hero-content > :nth-child(4), .resto-hero-content > :nth-child(4), .act-hero-content > :nth-child(4) { animation-delay: .9s; }
+  .hero-content > :nth-child(5), .gites-hero-content > :nth-child(5), .resto-hero-content > :nth-child(5), .act-hero-content > :nth-child(5) { animation-delay: 1.05s; }
+
+  /* Éléments révélés au défilement (classes ajoutées par animations.js) */
+  .rv { opacity: 0; transform: translateY(24px) scale(.985);
+        transition: opacity .9s ease var(--d, 0s), transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+}
