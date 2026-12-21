@@ -615,6 +615,41 @@
   /* BOUTON CONTOURÉ (bordeaux) */
   .btn-line { display:inline-block; padding:14px 36px; background:transparent; color:var(--burgundy); border:2px solid var(--burgundy); text-decoration:none; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; border-radius:2px; transition:all 0.3s; font-family:'Cinzel',serif; }
   .btn-line:hover { background:var(--burgundy); color:#fff; }
+
+/* ANIMATIONS (test) - désactivées si l'utilisateur préfère moins de mouvement */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroZoom { from { transform:scale(1.08); } to { transform:scale(1); } }
+  @keyframes riseIn { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+  .hero-bg { animation:heroZoom 16s ease-out both; will-change:transform; }
+  .hero-eyebrow, .hero-title, .hero-subtitle, .hero-btns { animation:riseIn 1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-eyebrow { animation-delay:.25s; }
+  .hero-title { animation-delay:.45s; }
+  .hero-subtitle { animation-delay:.7s; }
+  .hero-btns { animation-delay:.9s; }
+
+  .fade-up .domaine-imgs img { opacity:0; transform:translateY(34px) scale(1.04); transition:opacity .9s ease, transform 1.3s cubic-bezier(.2,.7,.2,1); }
+  .fade-up.visible .domaine-imgs img { opacity:1; transform:none; }
+  .fade-up.visible .domaine-imgs img:nth-child(2) { transition-delay:.25s; }
+
+  .fade-up .galerie-item { opacity:0; transform:scale(.96); transition:opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .fade-up.visible .galerie-item { opacity:1; transform:none; }
+  .fade-up.visible .galerie-item:nth-child(2) { transition-delay:.12s; }
+  .fade-up.visible .galerie-item:nth-child(3) { transition-delay:.24s; }
+  .fade-up.visible .galerie-item:nth-child(4) { transition-delay:.36s; }
+  .fade-up.visible .galerie-item:nth-child(5) { transition-delay:.48s; }
+
+  .fade-up .pico-list > *, .fade-up .gites-home-caps > * { opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.visible .pico-list > *, .fade-up.visible .gites-home-caps > * { opacity:1; transform:none; }
+  .fade-up.visible .pico-list > :nth-child(1) { transition-delay:.2s; }
+  .fade-up.visible .pico-list > :nth-child(2) { transition-delay:.3s; }
+  .fade-up.visible .pico-list > :nth-child(3) { transition-delay:.4s; }
+  .fade-up.visible .pico-list > :nth-child(4) { transition-delay:.5s; }
+  .fade-up.visible .pico-list > :nth-child(5) { transition-delay:.6s; }
+  .fade-up.visible .pico-list > :nth-child(6) { transition-delay:.7s; }
+  .fade-up.visible .gites-home-caps > :nth-child(1) { transition-delay:.5s; }
+  .fade-up.visible .gites-home-caps > :nth-child(2) { transition-delay:.65s; }
+  .fade-up.visible .gites-home-caps > :nth-child(3) { transition-delay:.8s; }
+}
 </style>
 <script src="/config.js"></script>
 <style id="a11y">
@@ -1088,6 +1123,25 @@
     entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
   }, {threshold:0.1});
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Compteurs animés (chiffres du bloc gîtes) - le texte final reste dans le HTML
+  (function(){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var nums = document.querySelectorAll('.gites-home-caps .ghc-num');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io.unobserve(e.target);
+        var el=e.target, final=el.textContent.trim();
+        if(!/^\d+$/.test(final)) return;
+        var end=parseInt(final,10), start=performance.now(), dur=1400;
+        (function tick(now){
+          var p=Math.min((now-start)/dur,1), v=Math.round(end*(1-Math.pow(1-p,3)));
+          el.textContent=v; if(p<1) requestAnimationFrame(tick); else el.textContent=final;
+        })(start);
+      });
+    },{threshold:0.6});
+    nums.forEach(function(n){ io.observe(n); });
+  })();
 
   function showNotif(msg) {
     const n = document.getElementById('notif');
