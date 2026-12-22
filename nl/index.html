@@ -616,6 +616,12 @@
   /* BOUTON CONTOURÉ (bordeaux) */
   .btn-line { display:inline-block; padding:14px 36px; background:transparent; color:var(--burgundy); border:2px solid var(--burgundy); text-decoration:none; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; border-radius:2px; transition:all 0.3s; font-family:'Cinzel',serif; }
   .btn-line:hover { background:var(--burgundy); color:#fff; }
+
+.contact-form .cf-consent { display:flex; gap:10px; align-items:flex-start; margin:6px 0 4px; font-size:12.5px; line-height:1.5; color:var(--stone); }
+.contact-form .cf-consent input { width:auto; margin-top:3px; flex:none; accent-color:#c9a96e; }
+.contact-form .cf-consent a { color:#e8c080; }
+.contact-form .cf-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; overflow:hidden; }
+.contact-form button[disabled] { opacity:.6; cursor:wait; }
 </style>
 <script src="/config.js"></script>
 <style id="a11y">
@@ -824,6 +830,7 @@
 <style>a.lang-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}</style>
 <link rel="stylesheet" href="/animations.css">
 <script src="/animations.js" defer></script>
+<script src="/contact-form.js" defer></script>
 <script src="/welcome-popup.js" defer></script>
 </head>
 <body>
@@ -1063,13 +1070,17 @@
 
     <div class="contact-form">
       <h3 data-i18n="contact-form-title">Schrijf ons</h3>
+      <form id="contact-form" method="post">
       <div class="form-row">
-        <div class="form-group"><label data-i18n="modal-firstname">Voornaam</label><input type="text" placeholder="Marie"></div>
-        <div class="form-group"><label data-i18n="modal-lastname">Achternaam</label><input type="text" placeholder="Dupont"></div>
+        <div class="form-group"><label data-i18n="modal-firstname">Voornaam</label><input type="text" name="firstname" placeholder="Marie" required autocomplete="given-name"></div>
+        <div class="form-group"><label data-i18n="modal-lastname">Achternaam</label><input type="text" name="lastname" placeholder="Dupont" required autocomplete="family-name"></div>
       </div>
-      <div class="form-group"><label data-i18n="modal-email">E-mail</label><input type="email" placeholder="marie@email.com"></div>
-      <div class="form-group"><label data-i18n="contact-msg">Bericht</label><textarea data-i18n="contact-placeholder" placeholder="Uw bericht..."></textarea></div>
-      <button class="btn-reserve" style="margin-top:8px;" data-i18n="contact-send" onclick="showNotif('Message envoyé ! Nous vous répondrons sous 24h.')">Bericht versturen</button>
+      <div class="form-group"><label data-i18n="modal-email">E-mail</label><input type="email" name="email" placeholder="marie@email.com" required autocomplete="email"></div>
+      <div class="form-group"><label data-i18n="contact-msg">Bericht</label><textarea name="message" required data-i18n="contact-placeholder" placeholder="Uw bericht..."></textarea></div>
+      <label class="cf-consent"><input type="checkbox" name="consent" required><span>Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn aanvraag te beantwoorden (zie de <a href="/mentions-legales">juridische vermeldingen</a>).</span></label>
+      <div class="cf-hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+      <button class="btn-reserve" type="submit" style="margin-top:8px;" data-i18n="contact-send">Bericht versturen</button>
+    </form>
     </div>
   </div>
 </section>
